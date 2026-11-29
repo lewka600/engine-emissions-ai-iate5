@@ -1,0 +1,748 @@
+{
+  "cleaning_stats": {
+    "raw_rows": 3000,
+    "removed_outlier_rows": 60,
+    "clean_rows": 2940,
+    "missing_values_before_imputation": 170,
+    "outliers_by_column": {
+      "rpm": 15,
+      "coolant_temp_c": 15,
+      "boost_pressure_bar": 15,
+      "nox_mg_km": 15
+    },
+    "euro6_exceedance_rate_pct": 26.46
+  },
+  "split_info": {
+    "train_rows": 2352,
+    "test_rows": 588,
+    "features_base": [
+      "rpm",
+      "engine_load_pct",
+      "coolant_temp_c",
+      "intake_air_temp_c",
+      "boost_pressure_bar",
+      "egr_rate_pct",
+      "air_fuel_ratio",
+      "injection_timing_btdc",
+      "fuel_flow_kgh"
+    ],
+    "features_all": [
+      "rpm",
+      "engine_load_pct",
+      "coolant_temp_c",
+      "intake_air_temp_c",
+      "boost_pressure_bar",
+      "egr_rate_pct",
+      "air_fuel_ratio",
+      "injection_timing_btdc",
+      "fuel_flow_kgh",
+      "power_index",
+      "thermal_load_proxy",
+      "cold_deficit_c",
+      "fuel_per_krpm"
+    ]
+  },
+  "failure1_naive_raw_nox": {
+    "rmse": 107.112,
+    "mae": 32.772,
+    "r2": 0.2499
+  },
+  "targets": {
+    "co2_g_km": {
+      "Baseline_LinearRegression": {
+        "train": {
+          "rmse": 9.079,
+          "mae": 6.385,
+          "r2": 0.9819
+        },
+        "test": {
+          "rmse": 7.969,
+          "mae": 6.06,
+          "r2": 0.987
+        }
+      },
+      "Failure2_Unreg_DecisionTree": {
+        "train": {
+          "rmse": 0.0,
+          "mae": 0.0,
+          "r2": 1.0
+        },
+        "test": {
+          "rmse": 7.14,
+          "mae": 5.309,
+          "r2": 0.9896
+        }
+      },
+      "Benchmark_RandomForest": {
+        "train": {
+          "rmse": 2.726,
+          "mae": 1.909,
+          "r2": 0.9984
+        },
+        "test": {
+          "rmse": 5.009,
+          "mae": 3.781,
+          "r2": 0.9949
+        }
+      },
+      "Proposed_HistGradientBoosting": {
+        "train": {
+          "rmse": 2.46,
+          "mae": 1.9,
+          "r2": 0.9987
+        },
+        "test": {
+          "rmse": 4.8,
+          "mae": 3.759,
+          "r2": 0.9953
+        },
+        "cv5_r2_mean": 0.9945,
+        "cv5_r2_std": 0.0007
+      }
+    },
+    "nox_mg_km": {
+      "Baseline_LinearRegression": {
+        "train": {
+          "rmse": 17.372,
+          "mae": 10.987,
+          "r2": 0.927
+        },
+        "test": {
+          "rmse": 21.326,
+          "mae": 12.776,
+          "r2": 0.9124
+        }
+      },
+      "Failure2_Unreg_DecisionTree": {
+        "train": {
+          "rmse": 0.0,
+          "mae": 0.0,
+          "r2": 1.0
+        },
+        "test": {
+          "rmse": 15.118,
+          "mae": 9.126,
+          "r2": 0.956
+        }
+      },
+      "Benchmark_RandomForest": {
+        "train": {
+          "rmse": 5.865,
+          "mae": 3.269,
+          "r2": 0.9917
+        },
+        "test": {
+          "rmse": 11.911,
+          "mae": 6.653,
+          "r2": 0.9727
+        }
+      },
+      "Proposed_HistGradientBoosting": {
+        "train": {
+          "rmse": 3.411,
+          "mae": 2.555,
+          "r2": 0.9972
+        },
+        "test": {
+          "rmse": 9.56,
+          "mae": 5.628,
+          "r2": 0.9824
+        },
+        "cv5_r2_mean": 0.9776,
+        "cv5_r2_std": 0.0038
+      }
+    },
+    "co_mg_km": {
+      "Baseline_LinearRegression": {
+        "train": {
+          "rmse": 47.453,
+          "mae": 30.002,
+          "r2": 0.6083
+        },
+        "test": {
+          "rmse": 49.277,
+          "mae": 32.694,
+          "r2": 0.5947
+        }
+      },
+      "Failure2_Unreg_DecisionTree": {
+        "train": {
+          "rmse": 0.0,
+          "mae": 0.0,
+          "r2": 1.0
+        },
+        "test": {
+          "rmse": 28.516,
+          "mae": 22.241,
+          "r2": 0.8643
+        }
+      },
+      "Benchmark_RandomForest": {
+        "train": {
+          "rmse": 15.611,
+          "mae": 9.886,
+          "r2": 0.9576
+        },
+        "test": {
+          "rmse": 19.351,
+          "mae": 15.39,
+          "r2": 0.9375
+        }
+      },
+      "Proposed_HistGradientBoosting": {
+        "train": {
+          "rmse": 14.399,
+          "mae": 10.945,
+          "r2": 0.9639
+        },
+        "test": {
+          "rmse": 19.842,
+          "mae": 15.82,
+          "r2": 0.9343
+        },
+        "cv5_r2_mean": 0.8897,
+        "cv5_r2_std": 0.0259
+      }
+    }
+  },
+  "depth_sweep_nox": [
+    {
+      "max_depth": 2,
+      "dt_train_rmse": 28.414,
+      "dt_test_rmse": 29.762,
+      "hgb_train_rmse": 7.374,
+      "hgb_test_rmse": 10.612
+    },
+    {
+      "max_depth": 3,
+      "dt_train_rmse": 22.943,
+      "dt_test_rmse": 23.629,
+      "hgb_train_rmse": 5.386,
+      "hgb_test_rmse": 9.621
+    },
+    {
+      "max_depth": 4,
+      "dt_train_rmse": 17.251,
+      "dt_test_rmse": 19.691,
+      "hgb_train_rmse": 4.453,
+      "hgb_test_rmse": 9.213
+    },
+    {
+      "max_depth": 5,
+      "dt_train_rmse": 13.912,
+      "dt_test_rmse": 17.525,
+      "hgb_train_rmse": 3.758,
+      "hgb_test_rmse": 9.058
+    },
+    {
+      "max_depth": 6,
+      "dt_train_rmse": 10.674,
+      "dt_test_rmse": 15.848,
+      "hgb_train_rmse": 3.411,
+      "hgb_test_rmse": 9.56
+    },
+    {
+      "max_depth": 8,
+      "dt_train_rmse": 6.407,
+      "dt_test_rmse": 14.452,
+      "hgb_train_rmse": 3.071,
+      "hgb_test_rmse": 9.744
+    },
+    {
+      "max_depth": 10,
+      "dt_train_rmse": 3.942,
+      "dt_test_rmse": 14.473,
+      "hgb_train_rmse": 2.83,
+      "hgb_test_rmse": 9.687
+    },
+    {
+      "max_depth": 14,
+      "dt_train_rmse": 1.288,
+      "dt_test_rmse": 14.489,
+      "hgb_train_rmse": 2.702,
+      "hgb_test_rmse": 9.739
+    },
+    {
+      "max_depth": 20,
+      "dt_train_rmse": 0.084,
+      "dt_test_rmse": 15.654,
+      "hgb_train_rmse": 2.674,
+      "hgb_test_rmse": 9.791
+    }
+  ],
+  "xai_permutation_importance": {
+    "co2_g_km": {
+      "rpm": {
+        "mean": 0.0058,
+        "std": 0.0004
+      },
+      "engine_load_pct": {
+        "mean": 0.0846,
+        "std": 0.0063
+      },
+      "coolant_temp_c": {
+        "mean": 0.0001,
+        "std": 0.0
+      },
+      "intake_air_temp_c": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "boost_pressure_bar": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "egr_rate_pct": {
+        "mean": 0.0001,
+        "std": 0.0
+      },
+      "air_fuel_ratio": {
+        "mean": 0.0001,
+        "std": 0.0
+      },
+      "injection_timing_btdc": {
+        "mean": 0.0002,
+        "std": 0.0001
+      },
+      "fuel_flow_kgh": {
+        "mean": 0.3762,
+        "std": 0.0167
+      },
+      "power_index": {
+        "mean": 0.0011,
+        "std": 0.0001
+      },
+      "thermal_load_proxy": {
+        "mean": 0.0002,
+        "std": 0.0001
+      },
+      "cold_deficit_c": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "fuel_per_krpm": {
+        "mean": 0.3873,
+        "std": 0.0189
+      }
+    },
+    "nox_mg_km": {
+      "rpm": {
+        "mean": 0.0022,
+        "std": 0.0007
+      },
+      "engine_load_pct": {
+        "mean": 0.1484,
+        "std": 0.0094
+      },
+      "coolant_temp_c": {
+        "mean": 0.1199,
+        "std": 0.0108
+      },
+      "intake_air_temp_c": {
+        "mean": 0.011,
+        "std": 0.0014
+      },
+      "boost_pressure_bar": {
+        "mean": 0.0092,
+        "std": 0.0018
+      },
+      "egr_rate_pct": {
+        "mean": 0.0083,
+        "std": 0.001
+      },
+      "air_fuel_ratio": {
+        "mean": 0.0006,
+        "std": 0.0002
+      },
+      "injection_timing_btdc": {
+        "mean": 0.0232,
+        "std": 0.0024
+      },
+      "fuel_flow_kgh": {
+        "mean": 0.002,
+        "std": 0.0005
+      },
+      "power_index": {
+        "mean": 0.0042,
+        "std": 0.0006
+      },
+      "thermal_load_proxy": {
+        "mean": 0.7448,
+        "std": 0.0499
+      },
+      "cold_deficit_c": {
+        "mean": 0.0031,
+        "std": 0.0003
+      },
+      "fuel_per_krpm": {
+        "mean": 0.017,
+        "std": 0.0019
+      }
+    },
+    "co_mg_km": {
+      "rpm": {
+        "mean": 0.0014,
+        "std": 0.0007
+      },
+      "engine_load_pct": {
+        "mean": 0.003,
+        "std": 0.0014
+      },
+      "coolant_temp_c": {
+        "mean": 0.1631,
+        "std": 0.014
+      },
+      "intake_air_temp_c": {
+        "mean": 0.0001,
+        "std": 0.0007
+      },
+      "boost_pressure_bar": {
+        "mean": 0.0066,
+        "std": 0.0013
+      },
+      "egr_rate_pct": {
+        "mean": 0.003,
+        "std": 0.0015
+      },
+      "air_fuel_ratio": {
+        "mean": 1.8063,
+        "std": 0.0898
+      },
+      "injection_timing_btdc": {
+        "mean": 0.0023,
+        "std": 0.0015
+      },
+      "fuel_flow_kgh": {
+        "mean": 0.0007,
+        "std": 0.0006
+      },
+      "power_index": {
+        "mean": 0.0009,
+        "std": 0.0005
+      },
+      "thermal_load_proxy": {
+        "mean": 0.0097,
+        "std": 0.0019
+      },
+      "cold_deficit_c": {
+        "mean": 0.0069,
+        "std": 0.0016
+      },
+      "fuel_per_krpm": {
+        "mean": 0.0048,
+        "std": 0.0014
+      }
+    }
+  },
+  "pdp_nox": {
+    "egr_grid": [
+      8.57,
+      9.71,
+      10.85,
+      11.99,
+      13.13,
+      14.27,
+      15.41,
+      16.56,
+      17.7,
+      18.84,
+      19.98,
+      21.12,
+      22.26,
+      23.4,
+      24.54,
+      25.68,
+      26.82,
+      27.96,
+      29.1,
+      30.25,
+      31.39,
+      32.53,
+      33.67,
+      34.81,
+      35.95,
+      37.09,
+      38.23,
+      39.37,
+      40.51,
+      41.65
+    ],
+    "egr_avg": [
+      13.69,
+      13.96,
+      14.38,
+      14.0,
+      13.56,
+      13.56,
+      13.51,
+      13.73,
+      13.73,
+      11.62,
+      11.58,
+      11.55,
+      11.78,
+      11.78,
+      -2.39,
+      -4.65,
+      -4.95,
+      -5.26,
+      -5.27,
+      -5.28,
+      -5.26,
+      -5.81,
+      -6.06,
+      -6.1,
+      -6.18,
+      -6.19,
+      -6.46,
+      -6.46,
+      -6.44,
+      -6.45
+    ],
+    "load_grid": [
+      13.85,
+      16.62,
+      19.39,
+      22.16,
+      24.93,
+      27.7,
+      30.47,
+      33.24,
+      36.02,
+      38.79,
+      41.56,
+      44.33,
+      47.1,
+      49.87,
+      52.64,
+      55.41,
+      58.18,
+      60.95,
+      63.72,
+      66.5,
+      69.27,
+      72.04,
+      74.81,
+      77.58,
+      80.35,
+      83.12,
+      85.89,
+      88.66,
+      91.43,
+      94.2
+    ],
+    "load_avg": [
+      -7.94,
+      -7.9,
+      -7.74,
+      -7.74,
+      -7.72,
+      -7.72,
+      -7.4,
+      -7.45,
+      -7.9,
+      -7.87,
+      -7.03,
+      -7.04,
+      -7.03,
+      -7.14,
+      -7.09,
+      -7.2,
+      -7.07,
+      -7.03,
+      -7.04,
+      -7.2,
+      -6.77,
+      -6.17,
+      -6.37,
+      -5.79,
+      -4.05,
+      -0.57,
+      2.31,
+      10.49,
+      16.08,
+      20.42
+    ],
+    "coolant_grid": [
+      39.5,
+      41.51,
+      43.52,
+      45.53,
+      47.54,
+      49.55,
+      51.56,
+      53.56,
+      55.57,
+      57.58,
+      59.59,
+      61.6,
+      63.61,
+      65.62,
+      67.63,
+      69.63,
+      71.64,
+      73.65,
+      75.66,
+      77.67,
+      79.68,
+      81.69,
+      83.69,
+      85.7,
+      87.71,
+      89.72,
+      91.73,
+      93.74,
+      95.75,
+      97.76
+    ],
+    "coolant_avg": [
+      28.35,
+      25.97,
+      23.44,
+      21.57,
+      20.24,
+      18.65,
+      14.74,
+      13.35,
+      13.35,
+      8.82,
+      5.72,
+      2.53,
+      2.53,
+      2.53,
+      2.53,
+      2.53,
+      2.53,
+      -1.88,
+      -1.88,
+      -1.98,
+      -2.0,
+      -2.74,
+      -3.91,
+      -4.63,
+      -4.82,
+      -5.03,
+      -4.98,
+      -4.81,
+      -4.82,
+      -5.23
+    ]
+  },
+  "euro6_classification": {
+    "Baseline_LinearRegression": {
+      "accuracy": 0.9609,
+      "precision": 0.8647,
+      "recall": 1.0,
+      "f1": 0.9274,
+      "confusion_matrix": [
+        [
+          418,
+          23
+        ],
+        [
+          0,
+          147
+        ]
+      ]
+    },
+    "Proposed_HistGradientBoosting": {
+      "accuracy": 0.9847,
+      "precision": 0.9662,
+      "recall": 0.9728,
+      "f1": 0.9695,
+      "confusion_matrix": [
+        [
+          436,
+          5
+        ],
+        [
+          4,
+          143
+        ]
+      ]
+    }
+  },
+  "regime_errors": {
+    "idle": {
+      "count": 108,
+      "baseline_nox_rmse": 7.14,
+      "proposed_nox_rmse": 2.88,
+      "proposed_co2_rmse": 3.85,
+      "proposed_co_rmse": 18.02
+    },
+    "cruise": {
+      "count": 275,
+      "baseline_nox_rmse": 10.51,
+      "proposed_nox_rmse": 5.34,
+      "proposed_co2_rmse": 4.97,
+      "proposed_co_rmse": 18.48
+    },
+    "high_load": {
+      "count": 134,
+      "baseline_nox_rmse": 36.56,
+      "proposed_nox_rmse": 14.31,
+      "proposed_co2_rmse": 5.11,
+      "proposed_co_rmse": 21.74
+    },
+    "cold_start": {
+      "count": 71,
+      "baseline_nox_rmse": 27.17,
+      "proposed_nox_rmse": 15.72,
+      "proposed_co2_rmse": 4.81,
+      "proposed_co_rmse": 23.49
+    },
+    "cold_start_high_load_edge": {
+      "count": 11,
+      "baseline_nox_rmse": 51.92,
+      "proposed_nox_rmse": 36.06
+    }
+  },
+  "example_cases": {
+    "best_nox_case": {
+      "regime": "high_load",
+      "rpm": 2685.8,
+      "engine_load_pct": 83.36,
+      "coolant_temp_c": 96.96,
+      "intake_air_temp_c": 27.5,
+      "boost_pressure_bar": 1.842,
+      "egr_rate_pct": 18.11,
+      "air_fuel_ratio": 1.311,
+      "injection_timing_btdc": 14.63,
+      "fuel_flow_kgh": 8.589,
+      "co2_g_km": 236.03,
+      "nox_mg_km": 102.46,
+      "co_mg_km": 178.15,
+      "euro6_exceedance": 1,
+      "co2_g_km_pred_baseline": 239.62,
+      "co2_g_km_pred_proposed": 234.86,
+      "nox_mg_km_pred_baseline": 107.03,
+      "nox_mg_km_pred_proposed": 102.47,
+      "co_mg_km_pred_baseline": 179.7,
+      "co_mg_km_pred_proposed": 188.69,
+      "nox_abs_err_proposed": 0.010000000000005116
+    },
+    "worst_nox_case": {
+      "regime": "cold_start",
+      "rpm": 2190.6,
+      "engine_load_pct": 73.11,
+      "coolant_temp_c": 21.89,
+      "intake_air_temp_c": 13.15,
+      "boost_pressure_bar": 1.729,
+      "egr_rate_pct": 5.59,
+      "air_fuel_ratio": 1.847,
+      "injection_timing_btdc": 12.91,
+      "fuel_flow_kgh": 7.225,
+      "co2_g_km": 217.31,
+      "nox_mg_km": 329.72,
+      "co_mg_km": 215.14,
+      "euro6_exceedance": 1,
+      "co2_g_km_pred_baseline": 223.32,
+      "co2_g_km_pred_proposed": 220.08,
+      "nox_mg_km_pred_baseline": 243.11,
+      "nox_mg_km_pred_proposed": 243.7,
+      "co_mg_km_pred_baseline": 267.54,
+      "co_mg_km_pred_proposed": 237.76,
+      "nox_abs_err_proposed": 86.02000000000004
+    }
+  }
+}
